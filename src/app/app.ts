@@ -1,5 +1,6 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { inject } from '@vercel/analytics';
 import { injectSpeedInsights } from '@vercel/speed-insights';
 import { HeaderComponent } from './shared/components/header/header';
 import { FooterComponent } from './shared/components/footer/footer';
@@ -14,6 +15,7 @@ export class App implements OnInit {
   protected readonly title = signal('instituto-abrace');
 
   ngOnInit() {
+    inject();
     injectSpeedInsights();
   }
 }

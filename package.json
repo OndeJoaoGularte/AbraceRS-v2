@@ -26,6 +26,7 @@
     "@fortawesome/free-solid-svg-icons": "^7.3.0",
     "@supabase/supabase-js": "^2.112.0",
     "@tailwindcss/postcss": "^4.3.3",
+    "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
     "express": "^5.1.0",
     "ngx-quill": "^31.0.1",
