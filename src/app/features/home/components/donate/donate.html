@@ -14,8 +14,19 @@
 
       <div class="w-full md:flex-2 flex flex-col justify-center text-center md:text-left">
         <p class="font-secondary text-dark font-semibold m-0 mb-2">Chave PIX (E-mail):</p>
-        <div class="bg-light text-dark text-center py-4 px-4 rounded-lg border border-light font-secondary text-xs md:text-lg tracking-wider w-full">
-          <strong>doeparaobrace@gmail.com</strong>
+        <div class="bg-light text-dark py-3 px-4 rounded-lg border border-light font-secondary text-xs md:text-lg tracking-wider w-full flex flex-col sm:flex-row items-center justify-between gap-3">
+          <strong class="break-all">{{ pixKey }}</strong>
+          <button type="button"
+                  (click)="copyPixKey()"
+                  class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary text-light text-xs md:text-sm font-bold transition-all duration-200 hover:bg-[#02626d] cursor-pointer shrink-0">
+            @if (copied()) {
+              <i class="fas fa-check"></i>
+              <span>Copiado!</span>
+            } @else {
+              <i class="far fa-copy"></i>
+              <span>Copiar chave</span>
+            }
+          </button>
         </div>
 
         <hr class="w-full border-0 h-px bg-muted mt-8 mb-0">

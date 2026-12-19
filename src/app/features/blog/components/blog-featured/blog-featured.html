@@ -4,14 +4,14 @@
     @if (isLoading()) {
       <div class="w-full h-125 md:h-113 bg-muted animate-pulse rounded-3xl border border-primary"></div>
     
-    } @else if (post()) {
+    } @else if (post(); as featuredPost) {
       
-      <a [routerLink]="['/post', post().id]" 
+      <a [routerLink]="['/post', featuredPost.id]" 
          class="group flex flex-col md:flex-row bg-light rounded-3xl overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.04)] border border-primary transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(0,0,0,0.08)] cursor-pointer">
         
         <div class="w-full md:w-3/5 h-64 md:h-auto overflow-hidden bg-light">
-          <img [src]="post().image_url || 'assets/images/placeholder.png'" 
-               [alt]="post().title" 
+          <img [src]="featuredPost.image_url || 'assets/images/placeholder.png'" 
+               [alt]="featuredPost.title" 
                class="w-full h-full object-cover transition-all duration-700 group-hover:scale-102">
         </div>
         
@@ -22,19 +22,19 @@
           </span>
           
           <h2 class="font-primary text-3xl md:text-4xl font-bold text-dark mb-4 leading-tight group-hover:text-primary transition-colors">
-            {{ post().title }}
+            {{ featuredPost.title }}
           </h2>
           
           <p class="text-muted text-lg leading-relaxed line-clamp-3 mb-6">
-            {{ post().summary }}
+            {{ featuredPost.summary }}
           </p>
           
           <div class="mt-auto text-sm text-primary font-semibold flex flex-col gap-1">
-            <span>Publicado em: {{ post().published_at | date:'dd/MM/yyyy' }}</span>
+            <span>Publicado em: {{ featuredPost.published_at | date:'dd/MM/yyyy' }}</span>
             
-            @if (post().updated_at) {
+            @if (featuredPost.updated_at) {
               <span class="text-xs text-muted">
-                Editado: {{ post().updated_at | date:'dd/MM/yyyy HH:mm' }}
+                Editado: {{ featuredPost.updated_at | date:'dd/MM/yyyy HH:mm' }}
               </span>
             }
           </div>

@@ -1,17 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
-import { Associate } from './associate';
+import { AssociateComponent } from './associate';
 
-describe('Associate', () => {
-  let component: Associate;
-  let fixture: ComponentFixture<Associate>;
+describe('AssociateComponent', () => {
+  let component: AssociateComponent;
+  let fixture: ComponentFixture<AssociateComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Associate],
+      imports: [AssociateComponent],
+      providers: [provideRouter([])],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(Associate);
+    fixture = TestBed.createComponent(AssociateComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

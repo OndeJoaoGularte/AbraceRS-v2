@@ -1,6 +1,7 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { Component, inject, OnInit, PLATFORM_ID, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { inject } from '@vercel/analytics';
+import { inject as injectVercelAnalytics } from '@vercel/analytics';
 import { injectSpeedInsights } from '@vercel/speed-insights';
 import { HeaderComponent } from './shared/components/header/header';
 import { FooterComponent } from './shared/components/footer/footer';
@@ -12,10 +13,13 @@ import { FooterComponent } from './shared/components/footer/footer';
   styleUrl: './app.scss',
 })
 export class App implements OnInit {
+  private platformId = inject(PLATFORM_ID);
   protected readonly title = signal('instituto-abrace');
 
   ngOnInit() {
-    inject();
-    injectSpeedInsights();
+    if (isPlatformBrowser(this.platformId)) {
+      injectVercelAnalytics();
+      injectSpeedInsights();
+    }
   }
 }

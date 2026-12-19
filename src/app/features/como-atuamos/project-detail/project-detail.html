@@ -24,7 +24,7 @@
           <div class="w-full h-96 bg-slate-200 rounded-3xl"></div>
         </div>
       </div>
-    } @else if (project()) {
+    } @else if (project(); as currentProject) {
       
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12 items-start">
         
@@ -32,12 +32,12 @@
           
           <header class="mb-8 border-b border-slate-200 pb-8">
             <h1 class="font-primary text-4xl md:text-5xl font-extrabold text-secondary leading-tight mb-4">
-              {{ project().name }}
+              {{ currentProject.name }}
             </h1>
             
             <div class="flex items-center text-slate-500 font-medium text-sm md:text-base">
-              @if (project().updated_at) {
-                <span><i class="far fa-clock mr-2"></i>Última edição às {{ project().updated_at | date:'HH:mm' }} do dia {{ project().updated_at | date:'dd/MM/yyyy' }}</span>
+              @if (currentProject.updated_at) {
+                <span><i class="far fa-clock mr-2"></i>Última edição às {{ currentProject.updated_at | date:'HH:mm' }} do dia {{ currentProject.updated_at | date:'dd/MM/yyyy' }}</span>
               }
             </div>
           </header>
@@ -50,12 +50,12 @@
                       [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-6 [&_ol>li]:mb-2
                       [&_a]:text-primary [&_a]:underline [&_a]:font-semibold
                       [&_img]:w-full [&_img]:max-w-2xl [&_img]:mx-auto [&_img]:rounded-2xl [&_img]:shadow-[0_5px_25px_rgba(0,0,0,0.1)] [&_img]:my-8" 
-               [innerHTML]="safeHtmlContent()">
+               [innerHTML]="htmlContent()">
           </article>
 
-          @if (project().gallery_images && project().gallery_images.length > 0) {
+          @if (currentProject.gallery_images && currentProject.gallery_images.length > 0) {
           <div class="max-w-4xl mx-auto mt-12 border-t border-slate-100">
-            <app-custom-gallery [images]="project().gallery_images"></app-custom-gallery>
+            <app-custom-gallery [images]="currentProject.gallery_images"></app-custom-gallery>
             
           </div>
         }
@@ -65,14 +65,14 @@
           
           <aside class="bg-white rounded-3xl overflow-hidden shadow-[0_10px_40px_rgba(0,0,0,0.06)] border border-slate-100">
             <div class="w-full aspect-3/2 bg-slate-100 relative">
-              <img [src]="project().image_url || 'assets/images/placeholder.png'" 
-                   [alt]="project().name" 
+              <img [src]="currentProject.image_url || 'assets/images/placeholder.png'" 
+                   [alt]="currentProject.name" 
                    class="w-full h-full object-cover"
-                   [ngClass]="{'opacity-80 grayscale-40': !project().active}">
+                   [ngClass]="{'opacity-80 grayscale-40': !currentProject.active}">
               
               <div class="absolute top-4 right-4 px-3 py-1 rounded-full text-white text-xs font-bold shadow-md"
-                   [ngClass]="project().active ? 'bg-primary' : 'bg-slate-500'">
-                {{ project().active ? 'ATIVO' : 'INATIVO' }}
+                   [ngClass]="currentProject.active ? 'bg-primary' : 'bg-slate-500'">
+                {{ currentProject.active ? 'ATIVO' : 'INATIVO' }}
               </div>
             </div>
             
@@ -85,13 +85,13 @@
                 
                 <li class="flex justify-between items-center pb-4 border-b border-slate-50">
                   <strong class="text-slate-600">Início:</strong>
-                  <span class="text-slate-800 font-medium">{{ project().started_at | date:'dd/MM/yyyy' }}</span>
+                  <span class="text-slate-800 font-medium">{{ currentProject.started_at | date:'dd/MM/yyyy' }}</span>
                 </li>
                 
-                @if (project().finished_at) {
+                @if (currentProject.finished_at) {
                   <li class="flex justify-between items-center pb-4 border-b border-slate-50">
                     <strong class="text-slate-600">Conclusão:</strong>
-                    <span class="text-slate-800 font-medium">{{ project().finished_at | date:'dd/MM/yyyy' }}</span>
+                    <span class="text-slate-800 font-medium">{{ currentProject.finished_at | date:'dd/MM/yyyy' }}</span>
                   </li>
                 }
               </ul>

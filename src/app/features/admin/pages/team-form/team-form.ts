@@ -21,6 +21,7 @@ export class TeamFormComponent implements OnInit {
   memberId = signal<number | null>(null);
   imagePreview = signal<string | null>(null);
   isUploading = signal(false);
+  errorMessage = signal<string | null>(null);
   selectedFile: File | null = null;
 
   constructor() {
@@ -70,12 +71,13 @@ export class TeamFormComponent implements OnInit {
     }
 
     this.isUploading.set(true);
+    this.errorMessage.set(null);
     let photoUrl = this.teamForm.value.photo_url || '';
 
     if (this.selectedFile) {
       const uploadedUrl = await this.teamService.uploadPhoto(this.selectedFile);
       if (!uploadedUrl) {
-        alert('Falha ao fazer upload da foto. O membro não foi salvo.');
+        this.errorMessage.set('Falha ao fazer upload da foto. O membro não foi salvo.');
         this.isUploading.set(false);
         return;
       }
@@ -83,7 +85,7 @@ export class TeamFormComponent implements OnInit {
     }
 
     if (!photoUrl) {
-      alert('A foto do membro é obrigatória.');
+      this.errorMessage.set('A foto do membro é obrigatória.');
       this.isUploading.set(false);
       return;
     }
@@ -95,13 +97,18 @@ export class TeamFormComponent implements OnInit {
       active: this.teamForm.value.active === true || this.teamForm.value.active === 'true',
     };
 
-    if (this.isEditMode() && this.memberId()) {
-      await this.teamService.updateTeamMember(this.memberId()!, formValue);
-    } else {
-      await this.teamService.createTeamMember(formValue);
-    }
+    const result =
+      this.isEditMode() && this.memberId()
+        ? await this.teamService.updateTeamMember(this.memberId()!, formValue)
+        : await this.teamService.createTeamMember(formValue);
 
     this.isUploading.set(false);
+
+    if (result.error) {
+      this.errorMessage.set('Não foi possível salvar o membro da equipe. Tente novamente.');
+      return;
+    }
+
     this.router.navigate(['/admin/team']);
   }
 

@@ -22,6 +22,7 @@ export class HighlightFormComponent implements OnInit {
   imagePreview = signal<string | null>(null);
   existingFileUrl = signal<string | null>(null);
   isUploading = signal(false);
+  errorMessage = signal<string | null>(null);
 
   selectedImageFile: File | null = null;
   selectedPdfFile: File | null = null;
@@ -99,6 +100,7 @@ export class HighlightFormComponent implements OnInit {
     }
 
     this.isUploading.set(true);
+    this.errorMessage.set(null);
 
     let imageUrl = this.highlightForm.value.image_url || null;
     let fileUrl = this.highlightForm.value.file_url || this.existingFileUrl() || null;
@@ -107,7 +109,7 @@ export class HighlightFormComponent implements OnInit {
     if (this.selectedImageFile) {
       const uploadedUrl = await this.highlightsService.uploadImage(this.selectedImageFile);
       if (!uploadedUrl) {
-        alert('Falha ao fazer upload da imagem. O destaque não foi salvo.');
+        this.errorMessage.set('Falha ao fazer upload da imagem. O destaque não foi salvo.');
         this.isUploading.set(false);
         return;
       }
@@ -117,7 +119,7 @@ export class HighlightFormComponent implements OnInit {
     if (this.selectedPdfFile) {
       const uploadedUrl = await this.highlightsService.uploadDocument(this.selectedPdfFile);
       if (!uploadedUrl) {
-        alert('Falha ao fazer upload do PDF. O destaque não foi salvo.');
+        this.errorMessage.set('Falha ao fazer upload do PDF. O destaque não foi salvo.');
         this.isUploading.set(false);
         return;
       }
@@ -125,7 +127,7 @@ export class HighlightFormComponent implements OnInit {
     }
 
     if (!fileUrl && !linkUrl) {
-      alert('Informe um PDF para download ou um link de destino.');
+      this.errorMessage.set('Informe um PDF para download ou um link de destino.');
       this.isUploading.set(false);
       return;
     }
@@ -145,13 +147,18 @@ export class HighlightFormComponent implements OnInit {
       status: true,
     };
 
-    if (this.isEditMode() && this.highlightId()) {
-      await this.highlightsService.updateHighlight(this.highlightId()!, formValue);
-    } else {
-      await this.highlightsService.createHighlight(formValue);
-    }
+    const result =
+      this.isEditMode() && this.highlightId()
+        ? await this.highlightsService.updateHighlight(this.highlightId()!, formValue)
+        : await this.highlightsService.createHighlight(formValue);
 
     this.isUploading.set(false);
+
+    if (result.error) {
+      this.errorMessage.set('Não foi possível salvar o destaque. Tente novamente.');
+      return;
+    }
+
     this.router.navigate(['/admin/highlights']);
   }
 

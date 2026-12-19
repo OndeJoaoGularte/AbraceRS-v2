@@ -38,8 +38,15 @@ export class LoginComponent {
 
     try {
       await this.authService.signIn(email, password);
-      const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl') || '/home';
-      this.router.navigateByUrl(returnUrl);
+      const rawReturnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
+      const safeReturnUrl =
+        rawReturnUrl &&
+        rawReturnUrl.startsWith('/') &&
+        !rawReturnUrl.startsWith('//') &&
+        !rawReturnUrl.includes('\\')
+          ? rawReturnUrl
+          : '/home';
+      this.router.navigateByUrl(safeReturnUrl);
     } catch {
       this.errorMessage.set('Email ou senha inválidos. Tente novamente.');
     } finally {

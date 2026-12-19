@@ -1,96 +1,136 @@
 import { Routes } from '@angular/router';
 import { HomeComponent } from './features/home/home';
-import { LoginComponent } from './features/admin/login/login';
-import { QuemSomosComponent } from './features/quem-somos/quem-somos';
-import { ComoAtuamosComponent } from './features/como-atuamos/como-atuamos';
-import { BlogComponent } from './features/blog/blog';
-import { JunteSeComponent } from './features/junte-se/junte-se';
-import { PostFormComponent } from './features/admin/pages/post-form/post-form';
-import { ProjFormComponent } from './features/admin/pages/proj-form/proj-form';
-import { ProjectDetailComponent } from './features/como-atuamos/project-detail/project-detail';
-import { PostDetailComponent } from './features/blog/post-detail/post-detail';
-import { SupportersListComponent } from './features/admin/pages/supporters-list/supporters-list';
-import { SupporterFormComponent } from './features/admin/pages/supporter-form/supporter-form';
-import { TeamListComponent } from './features/admin/pages/team-list/team-list';
-import { TeamFormComponent } from './features/admin/pages/team-form/team-form';
-import { HighlightsListComponent } from './features/admin/pages/highlights-list/highlights-list';
-import { HighlightFormComponent } from './features/admin/pages/highlight-form/highlight-form';
 import { authGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
   { path: 'home', component: HomeComponent },
-  { path: 'login', component: LoginComponent },
-  { path: 'quem-somos', component: QuemSomosComponent },
-  { path: 'como-atuamos', component: ComoAtuamosComponent },
-  { path: 'project/:id', component: ProjectDetailComponent },
-  { path: 'blog', component: BlogComponent },
-  { path: 'post/:id', component: PostDetailComponent },
-  { path: 'junte-se', component: JunteSeComponent },
+  {
+    path: 'login',
+    loadComponent: () =>
+      import('./features/admin/login/login').then((m) => m.LoginComponent),
+  },
+  {
+    path: 'quem-somos',
+    loadComponent: () =>
+      import('./features/quem-somos/quem-somos').then((m) => m.QuemSomosComponent),
+  },
+  {
+    path: 'como-atuamos',
+    loadComponent: () =>
+      import('./features/como-atuamos/como-atuamos').then((m) => m.ComoAtuamosComponent),
+  },
+  {
+    path: 'project/:id',
+    loadComponent: () =>
+      import('./features/como-atuamos/project-detail/project-detail').then(
+        (m) => m.ProjectDetailComponent,
+      ),
+  },
+  {
+    path: 'blog',
+    loadComponent: () =>
+      import('./features/blog/blog').then((m) => m.BlogComponent),
+  },
+  {
+    path: 'post/:id',
+    loadComponent: () =>
+      import('./features/blog/post-detail/post-detail').then((m) => m.PostDetailComponent),
+  },
+  {
+    path: 'junte-se',
+    loadComponent: () =>
+      import('./features/junte-se/junte-se').then((m) => m.JunteSeComponent),
+  },
 
   {
     path: 'admin/project/new',
-    component: ProjFormComponent,
+    loadComponent: () =>
+      import('./features/admin/pages/proj-form/proj-form').then((m) => m.ProjFormComponent),
     canActivate: [authGuard],
   },
   {
     path: 'admin/project/edit/:id',
-    component: ProjFormComponent,
+    loadComponent: () =>
+      import('./features/admin/pages/proj-form/proj-form').then((m) => m.ProjFormComponent),
     canActivate: [authGuard],
   },
   {
     path: 'admin/post/new',
-    component: PostFormComponent,
+    loadComponent: () =>
+      import('./features/admin/pages/post-form/post-form').then((m) => m.PostFormComponent),
     canActivate: [authGuard],
   },
   {
     path: 'admin/post/edit/:id',
-    component: PostFormComponent,
+    loadComponent: () =>
+      import('./features/admin/pages/post-form/post-form').then((m) => m.PostFormComponent),
     canActivate: [authGuard],
   },
   {
     path: 'admin/supporters',
-    component: SupportersListComponent,
+    loadComponent: () =>
+      import('./features/admin/pages/supporters-list/supporters-list').then(
+        (m) => m.SupportersListComponent,
+      ),
     canActivate: [authGuard],
   },
   {
     path: 'admin/supporter/new',
-    component: SupporterFormComponent,
+    loadComponent: () =>
+      import('./features/admin/pages/supporter-form/supporter-form').then(
+        (m) => m.SupporterFormComponent,
+      ),
     canActivate: [authGuard],
   },
   {
     path: 'admin/supporter/edit/:id',
-    component: SupporterFormComponent,
+    loadComponent: () =>
+      import('./features/admin/pages/supporter-form/supporter-form').then(
+        (m) => m.SupporterFormComponent,
+      ),
     canActivate: [authGuard],
   },
   {
     path: 'admin/team',
-    component: TeamListComponent,
+    loadComponent: () =>
+      import('./features/admin/pages/team-list/team-list').then((m) => m.TeamListComponent),
     canActivate: [authGuard],
   },
   {
     path: 'admin/team/new',
-    component: TeamFormComponent,
+    loadComponent: () =>
+      import('./features/admin/pages/team-form/team-form').then((m) => m.TeamFormComponent),
     canActivate: [authGuard],
   },
   {
     path: 'admin/team/edit/:id',
-    component: TeamFormComponent,
+    loadComponent: () =>
+      import('./features/admin/pages/team-form/team-form').then((m) => m.TeamFormComponent),
     canActivate: [authGuard],
   },
   {
     path: 'admin/highlights',
-    component: HighlightsListComponent,
+    loadComponent: () =>
+      import('./features/admin/pages/highlights-list/highlights-list').then(
+        (m) => m.HighlightsListComponent,
+      ),
     canActivate: [authGuard],
   },
   {
     path: 'admin/highlight/new',
-    component: HighlightFormComponent,
+    loadComponent: () =>
+      import('./features/admin/pages/highlight-form/highlight-form').then(
+        (m) => m.HighlightFormComponent,
+      ),
     canActivate: [authGuard],
   },
   {
     path: 'admin/highlight/edit/:id',
-    component: HighlightFormComponent,
+    loadComponent: () =>
+      import('./features/admin/pages/highlight-form/highlight-form').then(
+        (m) => m.HighlightFormComponent,
+      ),
     canActivate: [authGuard],
   },
 

@@ -11,28 +11,28 @@
           <div class="h-4 w-5/6 bg-slate-200 rounded"></div>
         </div>
       </div>
-    } @else if (post()) {
+    } @else if (post(); as currentPost) {
       
       <article class="max-w-4xl mx-auto">
         
         <header class="text-center mb-12 flex flex-col items-center">
           
-          <div class="w-2xl mb-12 rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.1)]">
-            <img [src]="post().image_url || 'assets/images/placeholder.png'" 
-                 [alt]="post().title" 
+          <div class="w-full max-w-2xl mb-12 rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.1)]">
+            <img [src]="currentPost.image_url || 'assets/images/placeholder.png'" 
+                 [alt]="currentPost.title" 
                  class="w-full h-full object-cover">
           </div>
 
           <h1 class="font-primary text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-tight mb-4">
-            {{ post().title }}
+            {{ currentPost.title }}
           </h1>
           
           <div class="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-slate-500 font-medium text-sm md:text-base">
-            <span>Publicado em {{ post().published_at | date:'dd/MM/yyyy' }}</span>
+            <span>Publicado em {{ currentPost.published_at | date:'dd/MM/yyyy' }}</span>
             
-            @if (post().updated_at) {
+            @if (currentPost.updated_at) {
               <span class="hidden sm:inline">&bull;</span>
-              <span>Atualizado às {{ post().updated_at | date:'HH:mm' }} do dia {{ post().updated_at | date:'dd/MM/yyyy' }}</span>
+              <span>Atualizado às {{ currentPost.updated_at | date:'HH:mm' }} do dia {{ currentPost.updated_at | date:'dd/MM/yyyy' }}</span>
             }
           </div>
         </header>
@@ -54,12 +54,12 @@
                     [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-6 [&_ol>li]:mb-2
                     [&_a]:text-primary [&_a]:underline [&_a]:font-semibold
                     [&_img]:w-full [&_img]:max-w-2xl [&_img]:mx-auto [&_img]:rounded-2xl [&_img]:shadow-lg [&_img]:my-8 [&_img]:object-cover" 
-             [innerHTML]="safeHtmlContent()">
+             [innerHTML]="htmlContent()">
         </div>
         
-        @if (post().gallery_images && post().gallery_images.length > 0) {
+        @if (currentPost.gallery_images && currentPost.gallery_images.length > 0) {
           <div class="max-w-4xl mx-auto mt-12 border-t border-slate-100">
-            <app-custom-gallery [images]="post().gallery_images"></app-custom-gallery>
+            <app-custom-gallery [images]="currentPost.gallery_images"></app-custom-gallery>
             
           </div>
         }

@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { Donate } from './donate';
+import { DonateComponent } from './donate';
 
-describe('Donate', () => {
-  let component: Donate;
-  let fixture: ComponentFixture<Donate>;
+describe('DonateComponent', () => {
+  let component: DonateComponent;
+  let fixture: ComponentFixture<DonateComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Donate],
+      imports: [DonateComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(Donate);
+    fixture = TestBed.createComponent(DonateComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

@@ -1,14 +1,7 @@
 import { Component, inject, input } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { AuthService } from '../../../../core/services/auth/auth';
-
-export interface Supporter {
-  id?: number;
-  name: string;
-  image_url: string;
-  link_url: string;
-  tier: 'master' | 'standard';
-}
+import { Supporter } from '../../../../core/services/supporters/supporters';
 
 @Component({
   selector: 'app-supporters',

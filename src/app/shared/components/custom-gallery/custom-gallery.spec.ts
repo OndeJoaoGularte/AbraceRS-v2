@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { CustomGallery } from './custom-gallery';
+import { CustomGalleryComponent } from './custom-gallery';
 
-describe('CustomGallery', () => {
-  let component: CustomGallery;
-  let fixture: ComponentFixture<CustomGallery>;
+describe('CustomGalleryComponent', () => {
+  let component: CustomGalleryComponent;
+  let fixture: ComponentFixture<CustomGalleryComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [CustomGallery],
+      imports: [CustomGalleryComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(CustomGallery);
+    fixture = TestBed.createComponent(CustomGalleryComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

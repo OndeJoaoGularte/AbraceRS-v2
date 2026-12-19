@@ -21,6 +21,7 @@ export class SupporterFormComponent implements OnInit {
   supporterId = signal<number | null>(null);
   imagePreview = signal<string | null>(null);
   isUploading = signal(false);
+  errorMessage = signal<string | null>(null);
   selectedFile: File | null = null;
 
   constructor() {
@@ -70,12 +71,13 @@ export class SupporterFormComponent implements OnInit {
     }
 
     this.isUploading.set(true);
+    this.errorMessage.set(null);
     let imageUrl = this.supporterForm.value.image_url || '';
 
     if (this.selectedFile) {
       const uploadedUrl = await this.supportersService.uploadLogo(this.selectedFile);
       if (!uploadedUrl) {
-        alert('Falha ao fazer upload da logo. O apoiador não foi salvo.');
+        this.errorMessage.set('Falha ao fazer upload da logo. O apoiador não foi salvo.');
         this.isUploading.set(false);
         return;
       }
@@ -83,7 +85,7 @@ export class SupporterFormComponent implements OnInit {
     }
 
     if (!imageUrl) {
-      alert('A logo do apoiador é obrigatória.');
+      this.errorMessage.set('A logo do apoiador é obrigatória.');
       this.isUploading.set(false);
       return;
     }
@@ -94,13 +96,18 @@ export class SupporterFormComponent implements OnInit {
       active: this.supporterForm.value.active === true || this.supporterForm.value.active === 'true',
     };
 
-    if (this.isEditMode() && this.supporterId()) {
-      await this.supportersService.updateSupporter(this.supporterId()!, formValue);
-    } else {
-      await this.supportersService.createSupporter(formValue);
-    }
+    const result =
+      this.isEditMode() && this.supporterId()
+        ? await this.supportersService.updateSupporter(this.supporterId()!, formValue)
+        : await this.supportersService.createSupporter(formValue);
 
     this.isUploading.set(false);
+
+    if (result.error) {
+      this.errorMessage.set('Não foi possível salvar o apoiador. Tente novamente.');
+      return;
+    }
+
     this.router.navigate(['/admin/supporters']);
   }
 

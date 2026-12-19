@@ -1,15 +1,16 @@
 import { Injectable, inject } from '@angular/core';
-import { SupabaseService } from '../supabase/supabase'; 
+import { SupabaseService } from '../supabase/supabase';
+import { GalleryImage } from '../../../shared/components/custom-gallery/custom-gallery';
 
 export interface Post {
-  id?: number;
+  id: number;
   title: string;
   summary: string;
   content?: string;
   image_url?: string;
   published_at?: string | null;
   updated_at?: string;
-  gallery_img?: string[];
+  gallery_images?: GalleryImage[];
   status: boolean;
   public: boolean;
 }
@@ -35,8 +36,9 @@ export class PostsService {
       query = query.eq('public', true);
     }
 
-    if (searchTool) {
-      query = query.or(`title.ilike.%${searchTool}%,summary.ilike.%${searchTool}%`);
+    const sanitizedSearch = searchTool.trim().replace(/[,()]/g, ' ').trim();
+    if (sanitizedSearch) {
+      query = query.or(`title.ilike.%${sanitizedSearch}%,summary.ilike.%${sanitizedSearch}%`);
     }
 
     const [column, direction] = filterOrdination.split('-');

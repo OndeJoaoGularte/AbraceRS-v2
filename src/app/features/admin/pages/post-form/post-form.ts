@@ -3,6 +3,7 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { PostsService } from '../../../../core/services/posts/posts';
+import { GalleryImage } from '../../../../shared/components/custom-gallery/custom-gallery';
 import { QuillModule } from 'ngx-quill';
 
 @Component({
@@ -23,7 +24,8 @@ export class PostFormComponent implements OnInit {
   postId = signal<number | null>(null);
   imagePreview = signal<string | null>(null);
   isUploading = signal<boolean>(false);
-  existingGalleryImages = signal<any[]>([]);
+  errorMessage = signal<string | null>(null);
+  existingGalleryImages = signal<GalleryImage[]>([]);
 
   selectedFile: File | null = null;
   galleryFiles: File[] = [];
@@ -59,8 +61,8 @@ export class PostFormComponent implements OnInit {
         this.imagePreview.set(post.image_url);
       }
 
-      if (post.gallery_img) {
-        this.existingGalleryImages.set(post.gallery_img);
+      if (post.gallery_images) {
+        this.existingGalleryImages.set(post.gallery_images);
       }
     }
   }
@@ -85,19 +87,24 @@ export class PostFormComponent implements OnInit {
     }
   }
 
-  async removeExistingGalleryImage(imageToRemove: any, index: number): Promise<void> {
+  async removeExistingGalleryImage(imageToRemove: GalleryImage, index: number): Promise<void> {
     if (confirm('Tem certeza que deseja remover esta imagem da galeria?')) {
-      const { error } = await this.postsService.deletePostImage(imageToRemove.fileName);
+      this.errorMessage.set(null);
+      const fileName = imageToRemove.fileName || imageToRemove.itemImageSrc.split('/').pop();
 
-      if (error) {
-        alert('Ocorreu um erro ao remover a imagem.');
-      } else {
-        this.existingGalleryImages.update(images => {
-          const newImages = [...images];
-          newImages.splice(index, 1);
-          return newImages;
-        });
+      if (fileName) {
+        const { error } = await this.postsService.deletePostImage(fileName);
+        if (error) {
+          this.errorMessage.set('Ocorreu um erro ao remover a imagem da galeria.');
+          return;
+        }
       }
+
+      this.existingGalleryImages.update((images) => {
+        const newImages = [...images];
+        newImages.splice(index, 1);
+        return newImages;
+      });
     }
   }
 
@@ -108,6 +115,7 @@ export class PostFormComponent implements OnInit {
     }
 
     this.isUploading.set(true);
+    this.errorMessage.set(null);
     let imageUrl = this.postForm.value.image_url || '';
 
     if (this.selectedFile) {
@@ -115,51 +123,56 @@ export class PostFormComponent implements OnInit {
       if (uploadedUrl) {
         imageUrl = uploadedUrl;
       } else {
-        alert('Falha ao fazer upload da imagem. A notícia não foi salva.');
+        this.errorMessage.set('Falha ao fazer upload da imagem de destaque. A postagem não foi salva.');
         this.isUploading.set(false);
         return;
       }
     }
 
-    let finalGalleryImages = [...this.existingGalleryImages()];
-    
+    const finalGalleryImages: GalleryImage[] = [...this.existingGalleryImages()];
+
     if (this.galleryFiles.length > 0) {
       for (const file of this.galleryFiles) {
         const url = await this.postsService.uploadPostImage(file);
         const fileName = url?.split('/').pop();
 
-        if (url && fileName) {
-          finalGalleryImages.push({
-            itemImageSrc: url,
-            thumbnailImageSrc: url,
-            alt: this.postForm.value.title,
-            title: this.postForm.value.title,
-            fileName: fileName,
-          });
+        if (!url || !fileName) {
+          this.errorMessage.set('Falha ao fazer upload de uma imagem da galeria. Tente novamente.');
+          this.isUploading.set(false);
+          return;
         }
+
+        finalGalleryImages.push({
+          itemImageSrc: url,
+          thumbnailImageSrc: url,
+          alt: this.postForm.value.title,
+          title: this.postForm.value.title,
+          fileName: fileName,
+        });
       }
     }
 
     const formValue = {
       ...this.postForm.value,
       image_url: imageUrl,
-      gallery_img: finalGalleryImages,
+      gallery_images: finalGalleryImages,
+      public: this.postForm.value.public === 'true' || this.postForm.value.public === true,
     };
-    
-    formValue.public = formValue.public === 'true' || formValue.public === true;
 
-    let savedPostData;
-
-    if (this.isEditMode() && this.postId()) {
-      savedPostData = await this.postsService.updatePost(this.postId()!, formValue);
-    } else {
-      savedPostData = await this.postsService.createPost(formValue);
-    }
+    const savedPostData =
+      this.isEditMode() && this.postId()
+        ? await this.postsService.updatePost(this.postId()!, formValue)
+        : await this.postsService.createPost(formValue);
 
     this.isUploading.set(false);
 
-    if (savedPostData && savedPostData.data) {
-      const newPostId = savedPostData.data[0].id;
+    if (savedPostData.error) {
+      this.errorMessage.set('Não foi possível salvar a postagem. Tente novamente.');
+      return;
+    }
+
+    const newPostId = savedPostData.data?.[0]?.id ?? this.postId();
+    if (newPostId) {
       this.router.navigate(['/post', newPostId]);
     } else {
       this.router.navigate(['/blog']);

@@ -1,7 +1,7 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, PendingTasks, signal } from '@angular/core';
 import { BlogFeaturedComponent } from './components/blog-featured/blog-featured';
 import { BlogPostsComponent } from './components/blog-posts/blog-posts';
-import { PostsService } from '../../core/services/posts/posts';
+import { Post, PostsService } from '../../core/services/posts/posts';
 import { AuthService } from '../../core/services/auth/auth';
 
 @Component({
@@ -13,19 +13,26 @@ import { AuthService } from '../../core/services/auth/auth';
 export class BlogComponent implements OnInit {
   private postsService = inject(PostsService);
   private authService = inject(AuthService);
+  private pendingTasks = inject(PendingTasks);
 
-  featuredPost = signal<any>(null);
+  featuredPost = signal<Post | null>(null);
   isLoading = signal<boolean>(true);
 
   async ngOnInit(): Promise<void> {
-    const isUserAdmin = this.authService.isLoggedIn();
-    
-    const allPosts = await this.postsService.getPosts('published_at-desc', '', isUserAdmin);
+    const clearPendingTask = this.pendingTasks.add();
 
-    if (allPosts && allPosts.length > 0) {
-      this.featuredPost.set(allPosts[0]);
+    try {
+      await this.authService.whenReady();
+      const isUserAdmin = this.authService.isLoggedIn();
+
+      const { data } = await this.postsService.getPaginatedPosts(0, 1, isUserAdmin);
+
+      if (data.length > 0) {
+        this.featuredPost.set(data[0]);
+      }
+    } finally {
+      this.isLoading.set(false);
+      clearPendingTask();
     }
-
-    this.isLoading.set(false);
   }
 }

@@ -1,8 +1,9 @@
 import { Injectable, inject } from '@angular/core';
-import { SupabaseService } from '../supabase/supabase'; 
+import { SupabaseService } from '../supabase/supabase';
+import { GalleryImage } from '../../../shared/components/custom-gallery/custom-gallery';
 
 export interface Project {
-  id?: number;
+  id: number;
   name: string;
   description: string;
   started_at?: string | null;
@@ -10,7 +11,7 @@ export interface Project {
   content?: string;
   image_url?: string;
   updated_at?: string;
-  gallery_img?: string[];
+  gallery_images?: GalleryImage[];
   status: boolean;
   active: boolean;
   public: boolean;
@@ -41,8 +42,9 @@ export class ProjectsService {
       query = query.eq('active', filterActive);
     }
 
-    if (searchTool) {
-      query = query.or(`name.ilike.%${searchTool}%,description.ilike.%${searchTool}%`);
+    const sanitizedSearch = searchTool.trim().replace(/[,()]/g, ' ').trim();
+    if (sanitizedSearch) {
+      query = query.or(`name.ilike.%${sanitizedSearch}%,description.ilike.%${sanitizedSearch}%`);
     }
 
     const [column, direction] = filterOrdination.split('-');

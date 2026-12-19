@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { AtuamosTimeline } from './atuamos-timeline';
+import { AtuamosTimelineComponent } from './atuamos-timeline';
 
-describe('AtuamosTimeline', () => {
-  let component: AtuamosTimeline;
-  let fixture: ComponentFixture<AtuamosTimeline>;
+describe('AtuamosTimelineComponent', () => {
+  let component: AtuamosTimelineComponent;
+  let fixture: ComponentFixture<AtuamosTimelineComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AtuamosTimeline],
+      imports: [AtuamosTimelineComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(AtuamosTimeline);
+    fixture = TestBed.createComponent(AtuamosTimelineComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

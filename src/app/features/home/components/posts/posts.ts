@@ -1,6 +1,7 @@
 import { Component, input, output } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { DatePipe } from '@angular/common';
+import { Post } from '../../../../core/services/posts/posts';
 
 @Component({
   selector: 'app-posts',
@@ -10,7 +11,7 @@ import { DatePipe } from '@angular/common';
 })
 export class PostsComponent {
   isLoading = input<boolean>(true);
-  posts = input<any[]>([]);
+  posts = input<Post[]>([]);
   allLoaded = input<boolean>(false);
 
   onLoadMore = output<void>();

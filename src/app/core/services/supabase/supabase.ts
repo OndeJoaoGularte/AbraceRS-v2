@@ -1,4 +1,5 @@
-import { Injectable } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { inject, Injectable, PLATFORM_ID } from '@angular/core';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { environment } from '../../../../environments/environment';
 
@@ -6,17 +7,25 @@ import { environment } from '../../../../environments/environment';
   providedIn: 'root',
 })
 export class SupabaseService {
+  private platformId = inject(PLATFORM_ID);
   private supabase: SupabaseClient;
 
   constructor() {
     if (!environment.supabaseUrl) {
-      throw new Error('Erro de build: A variável SUPABASE_URL não foi definida no Vercel.');
+      throw new Error('Erro de configuração: supabaseUrl não foi definido no environment.');
     }
     if (!environment.supabaseKey) {
-      throw new Error('Erro de build: A variável SUPABASE_KEY não foi definida no Vercel.');
+      throw new Error('Erro de configuração: supabaseKey não foi definido no environment.');
     }
 
-    this.supabase = createClient(environment.supabaseUrl, environment.supabaseKey);
+    const isBrowser = isPlatformBrowser(this.platformId);
+    this.supabase = createClient(environment.supabaseUrl, environment.supabaseKey, {
+      auth: {
+        persistSession: isBrowser,
+        autoRefreshToken: isBrowser,
+        detectSessionInUrl: isBrowser,
+      },
+    });
   }
 
   get client(): SupabaseClient {

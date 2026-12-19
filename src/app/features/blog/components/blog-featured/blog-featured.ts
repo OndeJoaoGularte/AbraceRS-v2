@@ -1,6 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { Component, input } from '@angular/core';
 import { RouterModule } from '@angular/router';
+import { Post } from '../../../../core/services/posts/posts';
 
 @Component({
   selector: 'app-blog-featured',
@@ -9,6 +10,6 @@ import { RouterModule } from '@angular/router';
   styleUrl: './blog-featured.scss',
 })
 export class BlogFeaturedComponent {
-  post = input<any>(null);
+  post = input<Post | null>(null);
   isLoading = input<boolean>(true);
 }

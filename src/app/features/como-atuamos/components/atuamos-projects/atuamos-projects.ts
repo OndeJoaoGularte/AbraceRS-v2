@@ -1,6 +1,6 @@
-import { Component, effect, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, effect, inject, OnDestroy, OnInit, PendingTasks, signal } from '@angular/core';
 import { debounceTime, distinctUntilChanged, Subject, Subscription } from 'rxjs';
-import { ProjectsService } from '../../../../core/services/projects/projects';
+import { Project, ProjectsService } from '../../../../core/services/projects/projects';
 import { Router, RouterModule } from '@angular/router';
 import { AuthService } from '../../../../core/services/auth/auth';
 import { CommonModule } from '@angular/common';
@@ -13,7 +13,7 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './atuamos-projects.scss',
 })
 export class AtuamosProjectsComponent implements OnInit, OnDestroy {
-  projects = signal<any[]>([]);
+  projects = signal<Project[]>([]);
   loading = signal<boolean>(true);
   searchTool: string = '';
 
@@ -22,6 +22,7 @@ export class AtuamosProjectsComponent implements OnInit, OnDestroy {
 
   private searchSubject = new Subject<string>();
   private searchSubscription!: Subscription;
+  private pendingTasks = inject(PendingTasks);
 
   constructor(
     private projectsService: ProjectsService,
@@ -54,6 +55,7 @@ export class AtuamosProjectsComponent implements OnInit, OnDestroy {
   }
 
  async loadProjects(): Promise<void> {
+    const clearPendingTask = this.pendingTasks.add();
     this.loading.set(true);
     const isAdmin = this.authService.isLoggedIn();
     
@@ -69,6 +71,7 @@ export class AtuamosProjectsComponent implements OnInit, OnDestroy {
       console.error("Erro ao carregar projetos:", error);
     } finally {
       this.loading.set(false);
+      clearPendingTask();
     }
   }
 

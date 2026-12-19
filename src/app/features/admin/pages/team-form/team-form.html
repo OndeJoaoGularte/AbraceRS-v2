@@ -8,6 +8,12 @@
     </div>
 
     <div class="p-8 md:p-10">
+      @if (errorMessage()) {
+        <div role="alert" class="mb-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">
+          {{ errorMessage() }}
+        </div>
+      }
+
       <form [formGroup]="teamForm" (ngSubmit)="onSubmit()" class="space-y-6">
 
         <div>

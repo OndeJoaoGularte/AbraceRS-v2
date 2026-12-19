@@ -1,4 +1,4 @@
-import { Injectable, inject, signal } from '@angular/core';
+import { Injectable, PendingTasks, inject, signal } from '@angular/core';
 import { User } from '@supabase/supabase-js';
 import { SupabaseService } from '../supabase/supabase';
 
@@ -18,10 +18,21 @@ export class AuthService {
   });
 
   constructor() {
-    this.supabase.auth.getSession().then(({ data: { session } }) => {
-      this.currentUser.set(session?.user ?? null);
-      this.markReady();
-    });
+    const pendingTasks = inject(PendingTasks);
+    const clearPendingTask = pendingTasks.add();
+
+    this.supabase.auth
+      .getSession()
+      .then(({ data: { session } }) => {
+        this.currentUser.set(session?.user ?? null);
+        this.markReady();
+      })
+      .catch(() => {
+        this.markReady();
+      })
+      .finally(() => {
+        clearPendingTask();
+      });
 
     this.supabase.auth.onAuthStateChange((_event, session) => {
       this.currentUser.set(session?.user ?? null);

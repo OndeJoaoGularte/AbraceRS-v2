@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { JunteAdmin } from './junte-admin';
+import { JunteAdminComponent } from './junte-admin';
 
-describe('JunteAdmin', () => {
-  let component: JunteAdmin;
-  let fixture: ComponentFixture<JunteAdmin>;
+describe('JunteAdminComponent', () => {
+  let component: JunteAdminComponent;
+  let fixture: ComponentFixture<JunteAdminComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [JunteAdmin],
+      imports: [JunteAdminComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(JunteAdmin);
+    fixture = TestBed.createComponent(JunteAdminComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

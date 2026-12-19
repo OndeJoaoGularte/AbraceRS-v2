@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { JunteSelection } from './junte-selection';
+import { JunteSelectionComponent } from './junte-selection';
 
-describe('JunteSelection', () => {
-  let component: JunteSelection;
-  let fixture: ComponentFixture<JunteSelection>;
+describe('JunteSelectionComponent', () => {
+  let component: JunteSelectionComponent;
+  let fixture: ComponentFixture<JunteSelectionComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [JunteSelection],
+      imports: [JunteSelectionComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(JunteSelection);
+    fixture = TestBed.createComponent(JunteSelectionComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

@@ -1,17 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
-import { PostForm } from './post-form';
+import { PostFormComponent } from './post-form';
 
-describe('PostForm', () => {
-  let component: PostForm;
-  let fixture: ComponentFixture<PostForm>;
+describe('PostFormComponent', () => {
+  let component: PostFormComponent;
+  let fixture: ComponentFixture<PostFormComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [PostForm],
+      imports: [PostFormComponent],
+      providers: [provideRouter([])],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(PostForm);
+    fixture = TestBed.createComponent(PostFormComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

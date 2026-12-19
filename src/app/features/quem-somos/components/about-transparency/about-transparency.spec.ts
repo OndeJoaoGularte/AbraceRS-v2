@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { AboutTransparency } from './about-transparency';
+import { AboutTransparencyComponent } from './about-transparency';
 
-describe('AboutTransparency', () => {
-  let component: AboutTransparency;
-  let fixture: ComponentFixture<AboutTransparency>;
+describe('AboutTransparencyComponent', () => {
+  let component: AboutTransparencyComponent;
+  let fixture: ComponentFixture<AboutTransparencyComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AboutTransparency],
+      imports: [AboutTransparencyComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(AboutTransparency);
+    fixture = TestBed.createComponent(AboutTransparencyComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

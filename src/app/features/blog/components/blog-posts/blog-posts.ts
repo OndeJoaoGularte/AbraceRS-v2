@@ -1,5 +1,5 @@
-import { Component, effect, inject, OnDestroy, OnInit, signal } from '@angular/core';
-import { PostsService } from '../../../../core/services/posts/posts';
+import { Component, effect, inject, OnDestroy, OnInit, PendingTasks, signal } from '@angular/core';
+import { Post, PostsService } from '../../../../core/services/posts/posts';
 import { Router, RouterModule } from '@angular/router';
 import { AuthService } from '../../../../core/services/auth/auth';
 import { debounceTime, distinctUntilChanged, Subject, Subscription } from 'rxjs';
@@ -13,13 +13,14 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './blog-posts.scss',
 })
 export class BlogPostsComponent implements OnInit, OnDestroy {
-  posts = signal<any[]>([]);
+  posts = signal<Post[]>([]);
   loading = signal<boolean>(true);
   searchTool: string = '';
   presentOrdination: string = 'published_at-desc';
 
   private searchSubject = new Subject<string>();
   private searchSubscription!: Subscription;
+  private pendingTasks = inject(PendingTasks);
 
   constructor(
     private postsService: PostsService,
@@ -52,6 +53,7 @@ export class BlogPostsComponent implements OnInit, OnDestroy {
   }
 
   async loadPosts(): Promise<void> {
+    const clearPendingTask = this.pendingTasks.add();
     this.loading.set(true);
     const isAdmin = this.authService.isLoggedIn();
     
@@ -66,6 +68,7 @@ export class BlogPostsComponent implements OnInit, OnDestroy {
       console.error("Erro ao carregar postagens:", error);
     } finally {
       this.loading.set(false);
+      clearPendingTask();
     }
   }
 

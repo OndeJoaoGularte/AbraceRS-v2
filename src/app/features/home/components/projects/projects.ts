@@ -1,5 +1,6 @@
 import { Component, input } from '@angular/core';
 import { RouterModule } from '@angular/router';
+import { Project } from '../../../../core/services/projects/projects';
 
 @Component({
   selector: 'app-projects',
@@ -9,6 +10,6 @@ import { RouterModule } from '@angular/router';
 })
 export class ProjectsComponent {
   isLoading = input<boolean>(true);
-  featured = input<any>(null);
-  secondary = input<any[]>([]);
+  featured = input<Project | null>(null);
+  secondary = input<Project[]>([]);
 }
